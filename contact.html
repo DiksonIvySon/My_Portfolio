@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dikson Manganye Portfolio</title>
+    <title>Contact | Dikson Manganye</title>
+    <meta name="description" content="Get in touch with Dikson Manganye — Full Stack Web Developer based in Johannesburg, South Africa.">
     <link rel="shortcut icon" type="x-icon" href="images/myLogo.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="contact.css">
@@ -14,36 +15,34 @@
     <!-- Google fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&family=Bellefair&family=Barlow:wght@400;700&display=swap"rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&family=Bellefair&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Playfair+Display&display=swap" rel="stylesheet">
-    <!-- Script-->
-    <script type="text/javascript"
-        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-    </script>
+    <!-- Web3Forms -->
     <script src="contact.js" defer></script>
-    <script src="script.js" defer></script>
 </head>
 <body>
+    <!-- ── NAV ── -->
     <header>
         <div>
             <div class="logo">
-                <div>
-                    <div class="logo-name">
-                        <a href="index.html">
-                            <h1>Dikson</h1>
-                            <h3 class="italic-surname">Manganye</h3>
-                        </a>
-                    </div>
+                <div class="logo-name">
+                    <a href="index.html">
+                        <h1>Dikson</h1>
+                        <h3 class="italic-surname">Manganye</h3>
+                    </a>
                 </div>
             </div>
-    
-            <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+
+            <button class="mobile-nav-toggle contact-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
                 <span class="mobile-nav-toggle-span"><i class="fa-solid fa-bars"></i></span>
             </button>
-    
+
             <nav>
-                <ul id="primary-navigation" data-visible="false" class="primary-navigation" >
-                    <li class="nav-item"><a class="nav-link" href="index.html"><span aria-hidden="true">01</span>BACK HOME</a></li>
+                <ul id="primary-navigation" data-visible="false" class="primary-navigation">
+                    <li class="nav-item"><a class="nav-link" href="index.html#about-Page"><span aria-hidden="true">01</span>ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#projects-Page"><span aria-hidden="true">02</span>PROJECTS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#blogPost-Page"><span aria-hidden="true">03</span>BLOG</a></li>
+                    <li class="nav-item hire-btn-nav"><a href="contact.html">HIRE ME</a></li>
                 </ul>
             </nav>
         </div>
@@ -51,77 +50,160 @@
 
     <div class="scrollbar"></div>
 
-    <main>
-        <div>
-            <h1 class="heading">LETS TALK</h1>
+    <!-- ── HERO BANNER ── -->
+    <section class="contact-hero">
+        <div class="contact-hero-content">
+            <p class="contact-hero-label">GET IN TOUCH</p>
+            <h1 class="contact-hero-title">Let's Work Together</h1>
+            <p class="contact-hero-sub">Have a project in mind or want to chat about an opportunity? I'd love to hear from you.</p>
         </div>
-        <div class="contact-contents">
-            <div id="contact-pop-up" class="contact-pop-up">
-                <div class="container" id="container">
-                    <div class="form-container E-mail-container">
-                        <form id="form" action="#" style="display: block;">
-                            <h1>Send me an E-mail</h1>
-                            <div class="infield">
-                                <input type="text" id="name" placeholder="Name" name="name"/>
-                                <label id="lineLabel"></label>
-                                <span id="name_error"></span>
+        <div class="contact-hero-wave">
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="white"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="contact-main">
+
+        <div class="contact-grid">
+
+            <!-- ── LEFT: INFO PANEL ── -->
+            <aside class="contact-info">
+                <div class="contact-info-inner">
+                    <h2>Contact Info</h2>
+                    <p class="contact-info-desc">
+                        I'm currently open to freelance work and full-time opportunities.
+                        I typically respond within <strong>24 hours</strong>.
+                    </p>
+
+                    <ul class="contact-details">
+                        <li>
+                            <div class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <span class="detail-label">Location</span>
+                                <span class="detail-value">Johannesburg, South Africa</span>
                             </div>
-                            <div class="infield">
-                                <input type="email" id="email" placeholder="Email" name="email"/>
-                                <label id="lineLabel2"></label>
-                                <span id="email_error"></span>
+                        </li>
+                        <li>
+                            <div class="contact-detail-icon"><i class="fa-regular fa-envelope"></i></div>
+                            <div>
+                                <span class="detail-label">Email</span>
+                                <a class="detail-value detail-link" href="mailto:diksonmanganye@gmail.com">diksonmanganye@gmail.com</a>
                             </div>
-                            <div class="infield">
-                                <input type="text" id="subjectLine" placeholder="Subject line" name="subjectLine"/>
-                                <label id="lineLabel3"></label>
-                                <span id="subjectLine_error"></span>
+                        </li>
+                        <li>
+                            <div class="contact-detail-icon"><i class="fa-brands fa-github"></i></div>
+                            <div>
+                                <span class="detail-label">GitHub</span>
+                                <a class="detail-value detail-link" target="_blank" href="https://github.com/DiksonIvySon">DiksonIvySon</a>
                             </div>
-                            <div class="infield">
-                                <textarea name="message" id="message" cols="30" rows="10" placeholder="message"></textarea>
-                                <span id="message_error"></span>
+                        </li>
+                        <li>
+                            <div class="contact-detail-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                            <div>
+                                <span class="detail-label">LinkedIn</span>
+                                <a class="detail-value detail-link" target="_blank" href="https://www.linkedin.com/in/dikson-manganye-a8b773213/">Dikson Manganye</a>
                             </div>
-                            <div class="email-btn project-buttons">
-                                <button type="submit">Send E-mail</button>
-                            </div>
-                        </form>
-                        <div class="successful-form-popup" id="successful-form-popup" style="display: none;">
-                            <div  class="successful-form-icorn">
-                                <img src="illastrations/emailSent.gif" alt="">
-                                <h3>
-                                    The email was successfully sent
-                                </h3>
-                            </div>
-                            <div class="email-btn project-buttons">
-                                <button id="sendAnotherEmail">Send Another E-mail</button>
-                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="contact-availability">
+                        <span class="availability-dot"></span>
+                        <span>Available for new projects</span>
+                    </div>
+
+                    <div class="contact-social">
+                        <a target="_blank" href="https://www.instagram.com/dikson_ivycodes?igsh=MWE1NThoOHhqZ3QzMg==" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a target="_blank" href="https://discord.com/invite/rYADjeKz" aria-label="Discord">
+                            <i class="fa-brands fa-discord"></i>
+                        </a>
+                        <a target="_blank" href="https://www.linkedin.com/in/dikson-manganye-a8b773213/" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a target="_blank" href="https://github.com/DiksonIvySon" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ── RIGHT: FORM ── -->
+            <div class="contact-form-wrap">
+
+                <!-- Success state -->
+                <div class="successful-form-popup" id="successful-form-popup" style="display:none;">
+                    <div class="success-inner">
+                        <div class="success-icon-wrap">
+                            <img src="illastrations/emailSent.gif" alt="Email sent successfully">
+                        </div>
+                        <h2>Message Sent!</h2>
+                        <p>Thanks for reaching out. I'll get back to you within 24 hours.</p>
+                        <button id="sendAnotherEmail" class="contact-submit-btn">Send Another Message</button>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form id="form" autocomplete="off" novalidate>
+                    <!-- Web3Forms config -->
+                    <input type="hidden" name="access_key" value="b69d8c29-7a18-45d5-9443-00400056c79c">
+                    <input type="hidden" name="subject" id="email-subject" value="New Portfolio Enquiry">
+                    <input type="hidden" name="from_name" value="Dikson Manganye Portfolio">
+                    <input type="checkbox" name="botcheck" style="display:none;">
+
+                    <h2 class="form-title">Send Me a Message</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" />
+                            <span class="field-error" id="name_error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" />
+                            <span class="field-error" id="email_error"></span>
                         </div>
                     </div>
-                    <div class="form-container "> 
-                        <div class="social-container">
-                            <a target="_blank" href="https://www.instagram.com/dikson_ivycodes?igsh=MWE1NThoOHhqZ3QzMg==" class="social"><i class="fa-brands fa-instagram"></i></a>
-                            <a target="_blank" href="https://discord.com/invite/rYADjeKz" class="social"><i class="fa-brands fa-discord"></i></a>
-                            <a target="_blank" href="https://www.linkedin.com/in/dikson-manganye-a8b773213/" class="social"><i class="fab fa-linkedin-in"></i></a>
-                        </div>
+
+                    <div class="form-group">
+                        <label for="subjectLine">Subject <span class="required">*</span></label>
+                        <input type="text" id="subjectLine" name="subjectLine" placeholder="What's this about?" />
+                        <span class="field-error" id="subjectLine_error"></span>
                     </div>
-                </div>         
+
+                    <div class="form-group">
+                        <label for="message">Message <span class="required">*</span></label>
+                        <textarea name="message" id="message" rows="6" placeholder="Tell me about your project or opportunity..."></textarea>
+                        <span class="field-error" id="message_error"></span>
+                    </div>
+
+                    <button type="submit" class="contact-submit-btn" id="submit-btn">
+                        <span id="btn-text"><i class="fa-regular fa-paper-plane"></i> &nbsp;Send Message</span>
+                        <span id="btn-loading" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i> &nbsp;Sending...</span>
+                    </button>
+                </form>
             </div>
+
         </div>
     </main>
 
+    <!-- ── FOOTER ── -->
     <footer>
         <div class="footer-image">
-            <img src="images/myLogo.png" alt="">
+            <img src="images/myLogo.png" alt="Dikson Manganye logo">
         </div>
         <div class="footer-links">
             <div class="footer-info">
                 <div class="footer-contact-info">
                     <h1>Contact</h1>
-                    <p>Please contact me if you think that our <br>
-                       work could be mutually beneficial.
-                    </p>
+                    <p>Please contact me if you think our work could be mutually beneficial.</p>
                     <div class="footer-contacts project-buttons">
                         <a href="contact.html">
-                            <button class="">Contact Me</button>
+                            <button>Contact Me</button>
                         </a>
                     </div>
                 </div>
@@ -129,81 +211,69 @@
             <div class="quick-links links-div">
                 <h1>Quick Links</h1>
                 <ul>
-                    <li><a href="#firstPage">Home</a></li>
-                    <li><a href="#about-Page">About</a></li>
-                    <li><a href="#projects-Page">Projects</a></li>
-                    <li><a href="#testimonials-Page">Testimonials</a></li>
-                    <li><a href="#blogPost-Page">Blog Posts</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about-Page">About</a></li>
+                    <li><a href="index.html#projects-Page">Projects</a></li>
+                    <li><a href="index.html#blogPost-Page">Blog Posts</a></li>
                 </ul>
             </div>
             <div class="useful-links links-div">
                 <h1>Other Links</h1>
                 <ul>
-                    <li><a target="_blank" href="files/DIKSON CV 31August2023.pdf">View my CV</a></li>
-                    <li><a href="contact.html">contact Me</a></li> 
-                    <li><a target="_blank" href="https://github.com/DiksonIvySon">View my Github</a></li>
-                    <li><a href="personalInfo.html">My Personality and Hobbies</a></li>
-                    <li><a href="ProjectsDashboard.html">View my other projects</a></li>
+                    <li><a target="_blank" href="files/Dikson_Manganye_CV.pdf">View my CV</a></li>
+                    <li><a target="_blank" href="https://github.com/DiksonIvySon">View my GitHub</a></li>
                 </ul>
             </div>
             <div class="icons">
-                <div>
-                    <a target="_blank" href="https://www.instagram.com/dikson_ivycodes?igsh=MWE1NThoOHhqZ3QzMg==">
-                        <img src="icons/instagram.png" alt="">
-                    </a>
-                </div>
-                <div>
-                    <a target="_blank" href="https://www.linkedin.com/in/dikson-manganye-a8b773213/">
-                        <img src="icons/linkedin.png" alt="">
-
-                    </a>
-                </div>
-
-                <div>
-                    <a target="_blank" href="https://discord.com/invite/rYADjeKz">
-                        <img src="icons/dIscord.png" alt="">
-                    </a>
-                </div>
+                <div><a target="_blank" href="https://www.instagram.com/dikson_ivycodes?igsh=MWE1NThoOHhqZ3QzMg=="><img src="icons/instagram.png" alt="Instagram"></a></div>
+                <div><a target="_blank" href="https://www.linkedin.com/in/dikson-manganye-a8b773213/"><img src="icons/linkedin.png" alt="LinkedIn"></a></div>
+                <div><a target="_blank" href="https://discord.com/invite/rYADjeKz"><img src="icons/dIscord.png" alt="Discord"></a></div>
             </div>
         </div>
         <hr>
         <div class="footer-copyrights">
-            <p>South Africa</p>
-            <p>Copyright © 2023 Dikson Manganye. All rights reserved</p>
-            <p>Privacy Policy | Teams of Use | Legal | Site Map</p>
+            <p>Johannesburg, South Africa</p>
+            <p>Copyright &copy; <span id="footer-year"></span> Dikson Manganye. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        // Dynamic year
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+        // Mobile nav toggle — safe, only targets elements that exist on this page
+        const primaryNavigation = document.querySelector('.primary-navigation');
+        const mobileNavToggle   = document.querySelector('.contact-nav-toggle');
+        const mobileNavSpan     = mobileNavToggle ? mobileNavToggle.querySelector('.mobile-nav-toggle-span') : null;
+
+        if (mobileNavToggle) {
+            mobileNavToggle.addEventListener('click', () => {
+                const visible = primaryNavigation.getAttribute('data-visible');
+                const isOpen  = visible === 'true';
+                primaryNavigation.setAttribute('data-visible', !isOpen);
+                mobileNavToggle.setAttribute('aria-expanded', !isOpen);
+                mobileNavSpan.innerHTML = isOpen
+                    ? '<i class="fa-solid fa-bars"></i>'
+                    : '<i class="fa-solid fa-xmark"></i>';
+            });
+        }
+
+        // Close nav when any link is clicked
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                primaryNavigation.setAttribute('data-visible', 'false');
+                if (mobileNavToggle) mobileNavToggle.setAttribute('aria-expanded', 'false');
+                if (mobileNavSpan) mobileNavSpan.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            });
+        });
+
+        // Scroll progress bar
+        window.addEventListener('scroll', () => {
+            const fullHeight = document.body.scrollHeight - window.innerHeight;
+            const progress   = (window.scrollY / fullHeight) * 100;
+            const bar        = document.querySelector('.scrollbar');
+            if (bar) bar.style.width = `${progress}vw`;
+        });
+    </script>
 </body>
 </html>
-
-<!--
-     <div class="cv-image">
-                <img src="" alt="my cv image">
-            </div>
-            <div class="right-section">
-                <a href="">
-                    <button>View or Download cv on your browser</button>
-                </a>
-                <div>
-                    <a href="">
-                        <button>Open My LinkedIn</button>
-                    </a>
-                    <a href="">
-                        <button class="firstPage-button"><i class="fa-brands fa-github"></i> View My Github Account</button>
-                    </a>
-                </div>
-                <h1>My Certificates</h1>
-                <div class="cert-scroll-container">
-                    <div class="certificate"></div>
-                    <div class="certificate"></div>
-                    <div class="certificate"></div>
-                    <div class="certificate"></div>
-                    <div class="certificate"></div>
-                    <div class="certificate"></div>
-                    <div class="certificate"></div>
-                    <div class="certificate"></div>
-                    <div class="certificate"></div>
-                    <div class="certificate"></div>
-                </div>
-            </div>
--->

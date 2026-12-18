@@ -13,8 +13,7 @@
 *{
     margin: 0;
     padding: 0px;
-    box-sizing:border-box;
-    max-width: 1640px;
+    box-sizing: border-box;
 }
 
 html {
@@ -54,7 +53,6 @@ header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: red;
     width: 100vw;
 }
 
@@ -62,11 +60,10 @@ header > div {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    /*background-color: rgba(130, 130, 130, 0.5);*/
     background-color: #2e3c47;
     opacity: 0.9;
-    position: absolute;
-    width: 100vw;
+    position: relative;
+    width: 100%;
     padding: 5px 0px 5px 0px;
     min-height: 64px;
 }
@@ -164,7 +161,7 @@ header > div {
     transition: all linear 0.2s;
     background-color: #5badcc;
     position: sticky;
-    top: 63px;
+    top: 64px;
     z-index: 1000;
 }
 
@@ -256,7 +253,6 @@ header > div {
 .pageSection {
     min-height: calc(100vh);
     color: black;
-    padding-top: 63px;
 } 
 
 .pageHeading {
