@@ -2,6 +2,72 @@ document.documentElement.classList.add('js');
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// Welcome intro: the line follows real loading, then the doors open ..................
+const page = document.documentElement;
+
+function playIntro() {
+    const intro = document.querySelector('.intro');
+    const MIN_TIME = 950, MAX_TIME = 3500;
+    const start = performance.now();
+    let shown = 0, stage = 'loading', previous = start;
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+    // what the first screen needs
+    const portraitImage = document.querySelector('.firstPage-picture-container img');
+    const needs = [document.fonts.ready, portraitImage.decode().catch(() => {}), intro.querySelector('img').decode().catch(() => {})];
+    let ready = 0;
+    needs.forEach((need) => need.then(() => { ready += 1; }));
+
+    function fill(now) {
+        if (stage !== 'loading') return;
+        const time = now - start;
+        const loaded = time > MAX_TIME ? 1 : ready / needs.length;
+        const goal = Math.min(loaded, time / MIN_TIME);
+        // eased by time, so it takes as long on a slow screen as on a fast one
+        shown += (goal - shown) * (1 - Math.exp(-(now - previous) / 60));
+        previous = now;
+        if (goal === 1 && shown > 0.97) {
+            intro.style.setProperty('--loaded', 1);
+            welcome();
+            return;
+        }
+        intro.style.setProperty('--loaded', shown.toFixed(4));
+        requestAnimationFrame(fill);
+    }
+
+    async function welcome() {
+        stage = 'welcome';
+        intro.classList.add('is-ready');
+        await wait(720);
+        open();
+    }
+
+    async function open() {
+        if (stage === 'open') return;
+        stage = 'open';
+        try { sessionStorage.setItem('introSeen', '1'); } catch (e) { /* private mode */ }
+        intro.style.setProperty('--loaded', 1);
+        intro.classList.add('is-parting');
+        await wait(330);
+        intro.classList.add('is-open');
+        await wait(180);
+        page.classList.add('is-opening');
+        document.dispatchEvent(new Event('siteopen'));
+        await wait(800);
+        page.classList.remove('is-loading', 'is-opening');
+        removeEventListener('keydown', open);
+        intro.remove();
+    }
+
+    // click, tap or any key skips it
+    intro.addEventListener('click', open);
+    addEventListener('keydown', open);
+    requestAnimationFrame(fill);
+}
+
+const introPlaying = page.classList.contains('is-loading');
+if (introPlaying) playIntro();
+
 // Mobile navigation ..................................................................
 const primaryNavigation = document.querySelector('.primary-navigation');
 const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
@@ -710,7 +776,8 @@ function startNeuralHero() {
         }, 3200);
     }
 }
-startNeuralHero();
+if (introPlaying) document.addEventListener('siteopen', startNeuralHero, { once: true });
+else startNeuralHero();
 startDepth();
 
 // Testimonial section slide (waits for the section to be added back to the page) .....

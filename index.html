@@ -13,10 +13,30 @@
     <!-- Fonts (self-hosted, see @font-face in styles.css) -->
     <link rel="preload" href="fonts/BebasNeue-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="images/optimized/logo.webp" as="image">
+    <!-- Welcome intro: once per visit, never for direct section links or reduced motion -->
+    <script>
+        (function () {
+            var root = document.documentElement, seen = false;
+            try { seen = sessionStorage.getItem('introSeen'); } catch (e) {}
+            if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            root.classList.add('is-loading');
+            // safety net: the site always opens, even if script.js cannot load
+            setTimeout(function () { root.classList.remove('is-loading'); }, 7000);
+        })();
+    </script>
     <!-- Script-->
     <script src="script.js" defer></script>
 </head>
 <body class="body">
+    <div class="intro" aria-hidden="true">
+        <div class="intro-door intro-door-top"></div>
+        <div class="intro-door intro-door-bottom"></div>
+        <div class="intro-logo"><img src="images/optimized/logo.webp" alt=""></div>
+        <div class="intro-line"></div>
+        <p class="intro-welcome">Welcome</p>
+    </div>
+
     <header>
         <div>
             <div class="logo">
