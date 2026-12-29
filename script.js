@@ -378,6 +378,13 @@ function startNeuralHero() {
     const FORM_TIME = 1.9;
     const REACH = 190;
     const pointer = { x: 0, y: 0, on: 0, target: 0 };
+    const note = hero.querySelector('.neural-note');
+    // shuffled, but the first message is always the first line of the list
+    const facts = [...document.querySelectorAll('#neural-facts li')].map((item) => item.textContent);
+    const deck = facts.slice(1).sort(() => Math.random() - 0.5);
+    deck.unshift(facts[0]);
+    let dealt = 0, active = null, touched = false, noteTimer = 0;
+    const ping = { node: null, t: 0 };
     let width, height, small, nodes, edges, outgoing, pulses;
     let elapsed = 0, last = 0, frame = 0, visible = true;
 
@@ -449,6 +456,60 @@ function startNeuralHero() {
                 u * u * u * a.y + 3 * u * u * t * a.y + 3 * u * t * t * b.y + t * t * t * b.y];
     };
 
+    // Messages: each dot keeps its own, and none repeats until all have been seen
+    function openNote(node) {
+        if (node === active) return;
+        active = node;
+        clearTimeout(noteTimer);
+        if (!node.fact) node.fact = deck[dealt++ % deck.length];
+        note.textContent = node.fact;
+        placeNote();
+        note.classList.add('is-open');
+    }
+
+    function closeNote() {
+        active = null;
+        clearTimeout(noteTimer);
+        note.classList.remove('is-open');
+        hero.classList.remove('has-dot');
+    }
+
+    function placeNote() {
+        if (!active) return;
+        const w = note.offsetWidth, h = note.offsetHeight;
+        const area = hero.getBoundingClientRect(), frameBox = photo.getBoundingClientRect();
+        const left = frameBox.left - area.left, right = frameBox.right - area.left;
+        const shift = canvas.getBoundingClientRect().top - area.top;
+        let x = active.x - w / 2, y = active.y + shift - h - 18, below = false;
+        if (small) {
+            // phones: sit low on the portrait, clear of the face and the numbers
+            x = width / 2 - w / 2;
+            y = frameBox.bottom - area.top - h - 14;
+        } else {
+            // stay between the text column and the portrait
+            const column = hero.querySelector('.firstPageSideContent').offsetWidth + (width - photo.parentElement.offsetWidth) / 2 + 14;
+            if (active.tx < width / 2) x = Math.max(Math.min(x, left - w - 10), column);
+            else x = Math.min(Math.max(x, right + 10), width - column - w);
+            const roleBottom = hero.querySelector('.occupation').getBoundingClientRect().bottom - area.top;
+            below = y < roleBottom + 10;
+            if (below) y = active.y + shift + 18;
+        }
+        note.classList.toggle('is-below', below);
+        note.classList.toggle('is-docked', small);
+        note.style.setProperty('--tail', `${Math.min(Math.max(active.x - x, 18), w - 18)}px`);
+        note.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    }
+
+    function dotAt(x, y, reach) {
+        let best = null, distance = reach;
+        nodes.forEach((n) => {
+            const d = Math.hypot(n.x - x, n.y - y);
+            // dots hidden behind the portrait do not count
+            if (d < distance && n.p > 0.9) { best = n; distance = d; }
+        });
+        return best;
+    }
+
     function draw(dt) {
         ctx.clearRect(0, 0, width, height);
         pointer.on += (pointer.target - pointer.on) * Math.min(dt * 5, 1);
@@ -507,6 +568,22 @@ function startNeuralHero() {
             }
         });
 
+        // a soft ring pops from a random dot now and then, as a hint to explore
+        ping.t += dt / 1.5;
+        if (ping.t >= 1 && elapsed > FORM_TIME + 1) {
+            ping.t = 0;
+            ping.node = nodes[Math.floor(Math.random() * nodes.length)];
+        }
+        const rings = ping.node && dt < 1 ? [[ping.node, ping.t]] : [];
+        if (active) rings.push([active, 0.45]);
+        rings.forEach(([n, t]) => {
+            ctx.strokeStyle = `rgba(150,215,238,${0.75 * (1 - t)})`;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 5 + t * 20, 0, 6.29);
+            ctx.stroke();
+        });
+
         nodes.forEach((n) => {
             const alpha = 0.25 + 0.65 * n.p;
             ctx.fillStyle = `rgba(91,173,204,${0.1 + n.glow * 0.25})`;
@@ -518,6 +595,7 @@ function startNeuralHero() {
             ctx.arc(n.x, n.y, n.size + n.glow * 1.2, 0, 6.29);
             ctx.fill();
         });
+        placeNote();
     }
 
     function tick(now) {
@@ -548,6 +626,8 @@ function startNeuralHero() {
     }
 
     function restart() {
+        closeNote();
+        ping.node = null;
         build();
         if (reduceMotion.matches) still();
         else {
@@ -571,14 +651,64 @@ function startNeuralHero() {
         run();
     });
     reduceMotion.addEventListener('change', restart);
+    const local = (event) => {
+        const box = canvas.getBoundingClientRect();
+        return [event.clientX - box.left, event.clientY - box.top];
+    };
+
+    // hover (mouse) or tap (touch) a dot
     hero.addEventListener('pointermove', (event) => {
         if (event.pointerType === 'touch') return;
-        const box = hero.getBoundingClientRect();
-        pointer.x = event.clientX - box.left;
-        pointer.y = event.clientY - box.top;
+        [pointer.x, pointer.y] = local(event);
         pointer.target = 1;
+        const dot = event.target.closest('a') ? null : dotAt(pointer.x, pointer.y, active ? 34 : 24);
+        if (dot) {
+            touched = true;
+            openNote(dot);
+            hero.classList.add('has-dot');
+        } else if (touched && document.activeElement !== canvas) closeNote();
     });
-    hero.addEventListener('pointerleave', () => { pointer.target = 0; });
+    hero.addEventListener('pointerleave', (event) => {
+        pointer.target = 0;
+        if (event.pointerType !== 'touch') closeNote();
+    });
+    hero.addEventListener('click', (event) => {
+        if (!small || event.target.closest('a')) return;
+        const dot = dotAt(...local(event), 40);
+        touched = true;
+        closeNote();
+        if (dot) {
+            openNote(dot);
+            if (reduceMotion.matches) still();
+            noteTimer = setTimeout(closeNote, 5000);
+        }
+    });
+
+    // keyboard: focus the network, then step through its dots
+    let keyIndex = -1;
+    canvas.addEventListener('keydown', (event) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+        if (event.key === 'Escape') closeNote();
+        if (!step) return;
+        event.preventDefault();
+        touched = true;
+        keyIndex = (keyIndex + step + nodes.length) % nodes.length;
+        openNote(nodes[keyIndex]);
+        if (reduceMotion.matches) still();
+    });
+    canvas.addEventListener('blur', closeNote);
+    window.addEventListener('scroll', () => {
+        if (active && window.scrollY > window.innerHeight * 0.35) closeNote();
+    }, { passive: true });
+
+    // one dot introduces itself, so visitors learn that the others can talk too
+    if (!reduceMotion.matches) {
+        setTimeout(() => {
+            if (touched || active || window.scrollY > 80) return;
+            openNote(nodes[Math.floor(nodes.length * 0.74)]);
+            noteTimer = setTimeout(() => { if (!touched) closeNote(); }, 4200);
+        }, 3200);
+    }
 }
 startNeuralHero();
 startDepth();
