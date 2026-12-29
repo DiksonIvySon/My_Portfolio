@@ -10,14 +10,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
           integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
           crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- Google fonts-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&family=Bellefair&family=Barlow:wght@400;700&display=swap"rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Playfair+Display&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <!-- Fonts (self-hosted, see @font-face in styles.css) -->
+    <link rel="preload" href="fonts/BebasNeue-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Script-->
     <script src="script.js" defer></script>
 </head>
@@ -35,8 +30,8 @@
                 </div>
             </div>
     
-            <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
-                <span class="mobile-nav-toggle-span"><i class="fa-solid fa-bars"></i></span>
+            <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
+                <span class="mobile-nav-toggle-span"><i aria-hidden="true" class="fa-solid fa-bars"></i></span>
             </button>
     
             <nav>
@@ -44,7 +39,7 @@
                     <!--<li class="nav-item"><a class="nav-link" href="#homePage"><span aria-hidden="true">00</span>HOME</a></li>-->
                     <li class="nav-item"><a id="nav-link" class="nav-link" href="#about-Page"><span aria-hidden="true">01</span>ABOUT</a></li>
                     <li class="nav-item"><a id="nav-link2" class="nav-link" href="#projects-Page"><span aria-hidden="true">02</span>PROJECTS</a></li>
-                    <li class="nav-item"><a id="nav-link3" class="nav-link" href="#testimonials-Page"><span aria-hidden="true">03</span>TESTIMONIALS</a></li>
+                    <li class="nav-item"><a id="nav-link3" class="nav-link" href="#projects-Page"><span aria-hidden="true">03</span>TESTIMONIALS</a></li>
                     <li class="nav-item"><a id="nav-link4" class="nav-link" href="#blogPost-Page"><span aria-hidden="true">04</span>BLOGPOSTS</a></li>
                 </ul>
             </nav>
@@ -54,7 +49,11 @@
     <div class="scrollbar"></div>
 
     <main style="position: relative">
+        <!-- hero and about share one background, so the network can flow from one into the other -->
+        <div class="opening">
+        <svg class="flow" aria-hidden="true"></svg>
         <section id="firstPage" class="firstPage pageSection">
+            <canvas id="neural-canvas" class="neural-canvas" aria-hidden="true"></canvas>
             <div class="firstPage-tittle">
                 <h1>Dikson Manganye <hr></h1>
                 <h4 class="occupation">Full Stack Web Developer</h4>
@@ -81,14 +80,11 @@
                             <p>Logo Design</p>
                         </div>
                     </div>
-                    <div class="firstPage-picture-container" style="position: relative;">
-                        <img src="images/long-CasualPicture.jpg" alt="my picture">
-                        <div class="computer-illustration">
-                            <img src="illastrations/binaryworld.png" alt="">
-                        </div>
-                        <div class="person-illustration">
-                            <img src="illastrations/giphy.gif" alt="">
-                        </div>
+                    <div class="firstPage-picture-container">
+                        <img src="images/optimized/hero-portrait-1000.webp"
+                             srcset="images/optimized/hero-portrait-560.webp 560w, images/optimized/hero-portrait-1000.webp 1000w"
+                             sizes="(max-width: 800px) 230px, 340px" width="1000" height="1290" fetchpriority="high"
+                             alt="Dikson Manganye giving a presentation, looking at the camera with open hands">
                     </div>
                     <div class="firstPage-rightSide-content firstPageSideContent">
                         <div class="current-experience-years">
@@ -142,18 +138,18 @@
                 <hr>
                 <div class="firstPage-buttons project-buttons">
                     <div>
-                        <a target="_blank" href="files/Dikson_Manganye_CV.pdf">
-                            <button class="firstPage-button"><i class="fa-regular fa-file-lines"></i> View Or Download CV</button>
+                        <a target="_blank" rel="noopener" href="files/Dikson_Manganye_CV.pdf">
+                            <span class="btn firstPage-button"><i aria-hidden="true" class="fa-regular fa-file-lines"></i> View Or Download CV</span>
                         </a>
                     </div>
                     <div>
                         <a href="contact.html">
-                            <button class="firstPage-button"><i class="fa-regular fa-address-book"></i> Contact Me</button>
+                            <span class="btn firstPage-button"><i aria-hidden="true" class="fa-regular fa-address-book"></i> Contact Me</span>
                         </a>
                     </div>
                     <div>
-                        <a target="_blank" href="https://github.com/DiksonIvySon">
-                            <button class="firstPage-button"><i class="fa-brands fa-github"></i> View My Github Account</button>
+                        <a target="_blank" rel="noopener" href="https://github.com/DiksonIvySon">
+                            <span class="btn firstPage-button"><i aria-hidden="true" class="fa-brands fa-github"></i> View My Github Account</span>
                         </a>
                     </div>
                 </div>
@@ -166,15 +162,17 @@
             <div class="aboutPage-container">
                 <div class="aboutMe-info">
                     <div class="myAboutPage-picture-container">
-                        <img src="images/green-nature-background.jpg" alt="">
                         <div class="myAboutPage-picture">
-                            <img src="images/Dikson_Manganye-removebg-preview.png" alt="my picture">
+                            <img src="images/optimized/about-speaking-1200.webp"
+                                 srcset="images/optimized/about-speaking-700.webp 700w, images/optimized/about-speaking-1200.webp 1200w"
+                                 sizes="(max-width: 1070px) 90vw, 560px" width="1200" height="800" loading="lazy"
+                                 alt="Dikson Manganye speaking to an audience, holding a presentation clicker">
                         </div>
                         <div class="mypainting-picture">
-                            <img src="images/painting-image.jpg" alt="my picture">
+                            <img src="images/optimized/painting.webp" width="560" height="420" loading="lazy" alt="Dikson painting a colourful artwork">
                         </div>
                         <div class="myhiking-picture">
-                            <img src="images/hiking -image.jpg" alt="my picture">
+                            <img src="images/optimized/hiking.webp" width="480" height="640" loading="lazy" alt="Dikson resting on a rock during a hike">
                         </div>
                     </div>
                     <div class="aboutMe-info-text">
@@ -204,18 +202,18 @@
 
                         <div class="icons aboutMe-icons">
                             <div>
-                                <a target="_blank" href="https://www.instagram.com/dikson_ivycodes?igsh=MWE1NThoOHhqZ3QzMg==">
-                                    <img src="icons/instagram.png" alt="">
+                                <a target="_blank" rel="noopener" href="https://www.instagram.com/dikson_ivycodes?igsh=MWE1NThoOHhqZ3QzMg==">
+                                    <img src="icons/instagram.png" alt="Instagram">
                                 </a>
                             </div>
                             <div>
-                                <a target="_blank" href="https://discord.com/invite/rYADjeKz">
-                                    <img src="icons/dIscord.png" alt="">
+                                <a target="_blank" rel="noopener" href="https://discord.com/invite/rYADjeKz">
+                                    <img src="icons/dIscord.png" alt="Discord">
                                 </a>
                             </div>
                             <div>
-                                <a target="_blank" href="https://www.linkedin.com/in/dikson-manganye-a8b773213/">
-                                    <img src="icons/linkedin.png" alt="">
+                                <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/dikson-manganye-a8b773213/">
+                                    <img src="icons/linkedin.png" alt="LinkedIn">
                                 </a>
                             </div>
                         </div>
@@ -223,6 +221,7 @@
                     
                 </div>
                 <div class="myStack">
+                    <svg class="stack-links" aria-hidden="true"></svg>
                     <h2 class="myStack-title">My Stack</h2>
                     
                     <div class="allTechnologies">
@@ -436,12 +435,14 @@
             </div>
         </section>
 
+        </div>
+
         <section id="projects-Page" class="projects-Page pageSection">
             <h1 class="pageHeading">My Projects</h1>
             <div class="recent-projects">
-                <div id="project-container" class="project-container">
+                <div class="project-container">
                     <div class="project-image">
-                        <img src="final-mockups/Avant.png" alt="">
+                        <img src="images/optimized/project-Avant.webp" alt="Avant Projects Gauteng website preview" width="784" height="473" loading="lazy">
                     </div>
                     <div class="Company">
                         <h4>Project Type:</h4>
@@ -457,31 +458,31 @@
                             </p>
                             <hr>
                             <div class="project-stack">
-                                <img src="icons/react.png" alt="">
-                                <img src="icons/Vite.js.png" alt="">
-                                <img src="icons/CSS.png" alt="">
-                                <img src="icons/Email.js.png" alt="">
+                                <img src="icons/react.png" alt="React" title="React">
+                                <img src="icons/Vite.js.png" alt="Vite.js" title="Vite.js">
+                                <img src="icons/CSS.png" alt="CSS" title="CSS">
+                                <img src="icons/Email.js.png" alt="Email.js" title="Email.js">
                             </div>
                         </div>
                         <div class="project-buttons">
-                            <a target="_blank" href="https://a-narwhal-56d9b0.netlify.app/">
-                                <button>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    <P>Open website</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://a-narwhal-56d9b0.netlify.app/">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <span>Open website</span>
+                                </span>
                             </a>
-                            <a target="_blank" href="https://www.figma.com/file/7VcLRDjziCTm6oOTkXj39t/Avant-Projects?type=design&mode=design&t=N03c9AjTq9LmzKTo-1">
-                                <button>
-                                    <i class="fa-brands fa-figma"></i>
-                                    <P>UX Design</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://www.figma.com/file/7VcLRDjziCTm6oOTkXj39t/Avant-Projects?type=design&mode=design&t=N03c9AjTq9LmzKTo-1">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-brands fa-figma"></i>
+                                    <span>UX Design</span>
+                                </span>
                             </a>
                         </div>
                     </div>
                 </div>
-                <div id="project-container" class="project-container">
+                <div class="project-container">
                     <div class="project-image">
-                        <img src="final-mockups/GrandDelight.png" alt="">
+                        <img src="images/optimized/project-GrandDelight.webp" alt="Grand Delight website preview" width="784" height="473" loading="lazy">
                     </div>
                     <div class="Company">
                         <h4>Project Type:</h4>
@@ -497,34 +498,34 @@
                             </p>
                             <hr>
                             <div class="project-stack">
-                                <img src="icons/react.png" alt="">
-                                <img src="icons/Vite.js.png" alt="">
-                                <img src="icons/CSS.png" alt="">
+                                <img src="icons/react.png" alt="React" title="React">
+                                <img src="icons/Vite.js.png" alt="Vite.js" title="Vite.js">
+                                <img src="icons/CSS.png" alt="CSS" title="CSS">
                             </div>
                         </div>
                         <div class="project-buttons">
-                            <a target="_blank" href="https://grand-delight.netlify.app/">
-                                <button>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    <P>Open website</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://grand-delight.netlify.app/">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <span>Open website</span>
+                                </span>
                             </a>
-                            <a target="_blank" href="https://github.com/DiksonIvySon/Grand-Delight">
-                                <button>
-                                    <i class="fa-brands fa-github"></i>
-                                    <P>View Code</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://github.com/DiksonIvySon/Grand-Delight">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-brands fa-github"></i>
+                                    <span>View Code</span>
+                                </span>
                             </a>
                         </div>
                     </div>
                 </div>
-                <div id="project-container" class="project-container">
+                <div class="project-container">
                     <div class="workingOn">
-                        <i class="fa-solid fa-star"></i>
+                        <i aria-hidden="true" class="fa-solid fa-star"></i>
                         <h3>Working On</h3>
                     </div>
                     <div class="project-image">
-                        <img src="final-mockups/dmResume2.png" alt="">
+                        <img src="images/optimized/project-dmResume2.webp" alt="dmResume website preview" width="784" height="473" loading="lazy">
                     </div>
                     <div class="Company">
                         <h4>Project Type:</h4>
@@ -539,28 +540,28 @@
                             </p>
                             <hr>
                             <div class="project-stack">
-                                <img src="icons/react.png" alt="">
-                                <img src="icons/Vite.js.png" alt="">
-                                <img src="icons/CSS.png" alt="">
+                                <img src="icons/react.png" alt="React" title="React">
+                                <img src="icons/Vite.js.png" alt="Vite.js" title="Vite.js">
+                                <img src="icons/CSS.png" alt="CSS" title="CSS">
                             </div>
                         </div>
                         <div class="project-buttons">
-                            <a target="_blank" href="https://dmresume-dikson.netlify.app/">
-                                <button>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    <P>Open website</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://dmresume-dikson.netlify.app/">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <span>Open website</span>
+                                </span>
                             </a>
                             <!--
                             <button>
                                 <i class="fa-brands fa-figma"></i>
                                 <P>UX Design</P>
                             </button> -->
-                            <a target="_blank" href="https://github.com/DiksonIvySon/dmResume">
-                                <button>
-                                    <i class="fa-brands fa-github"></i>
-                                    <P>View Code</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://github.com/DiksonIvySon/dmResume">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-brands fa-github"></i>
+                                    <span>View Code</span>
+                                </span>
                             </a>
                         </div>
                     </div>
@@ -605,9 +606,9 @@
                     </div>
                 </div> -->
 
-                <div id="project-container" class="project-container">
+                <div class="project-container">
                     <div class="project-image">
-                        <img src="final-mockups/BBD.png" alt="BBD Immersion Day RSVP website preview">
+                        <img src="images/optimized/project-BBD.webp" alt="BBD Immersion Day RSVP website preview" width="784" height="473" loading="lazy">
                     </div>
                     <div class="Company">
                         <h4>Project Type:</h4>
@@ -626,31 +627,31 @@
                             </p>
                             <hr>
                             <div class="project-stack">
-                                <img src="icons/JS.png" alt="">
-                                <img src="icons/html.png" alt="">
-                                <img src="icons/CSS.png" alt="">
+                                <img src="icons/JS.png" alt="JavaScript" title="JavaScript">
+                                <img src="icons/html.png" alt="HTML" title="HTML">
+                                <img src="icons/CSS.png" alt="CSS" title="CSS">
                             </div>
                         </div>
                         <div class="project-buttons">
-                            <a target="_blank" href="https://diksonivyson.github.io/BBD-immersion-day-booking/">
-                                <button>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    <P>Open website</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://diksonivyson.github.io/BBD-immersion-day-booking/">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <span>Open website</span>
+                                </span>
                             </a>
-                            <a target="_blank" href="https://github.com/DiksonIvySon/BBD-immersion-day-booking">
-                                <button>
-                                    <i class="fa-brands fa-github"></i>
-                                    <P>View Code</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://github.com/DiksonIvySon/BBD-immersion-day-booking">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-brands fa-github"></i>
+                                    <span>View Code</span>
+                                </span>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <div id="project-container" class="project-container">
+                <div class="project-container">
                     <div class="project-image">
-                        <img src="final-mockups/toDoList.png" alt="">
+                        <img src="images/optimized/project-toDoList.webp" alt="ToDo List website preview" width="784" height="473" loading="lazy">
                     </div>
                     <div class="Company">
                         <h4>Project Type:</h4>
@@ -665,30 +666,30 @@
                             </p>
                             <hr>
                             <div class="project-stack">
-                                <img src="icons/JS.png" alt="">
-                                <img src="icons/html.png" alt="">
-                                <img src="icons/CSS.png" alt="">
+                                <img src="icons/JS.png" alt="JavaScript" title="JavaScript">
+                                <img src="icons/html.png" alt="HTML" title="HTML">
+                                <img src="icons/CSS.png" alt="CSS" title="CSS">
                             </div>
                         </div>
                         <div class="project-buttons">
-                            <a target="_blank" href="https://diksonivyson.github.io/The-Odin-Project-Challenges/ToDoList/">
-                                <button>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    <P>Open website</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://diksonivyson.github.io/The-Odin-Project-Challenges/ToDoList/">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <span>Open website</span>
+                                </span>
                             </a>
-                            <a target="_blank" href="https://github.com/DiksonIvySon/The-Odin-Project-Challenges/tree/main/ToDoList">
-                                <button>
-                                    <i class="fa-brands fa-github"></i>
-                                    <P>View Code</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://github.com/DiksonIvySon/The-Odin-Project-Challenges/tree/main/ToDoList">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-brands fa-github"></i>
+                                    <span>View Code</span>
+                                </span>
                             </a>
                         </div>
                     </div>
                 </div>
-                <div id="project-container" class="project-container">
+                <div class="project-container">
                     <div class="project-image">
-                        <img src="final-mockups/ivysonSax.png" alt="">
+                        <img src="images/optimized/project-ivysonSax.webp" alt="The IvySon Sax website preview" width="784" height="473" loading="lazy">
                     </div>
                     <div class="Company">
                         <h4>Project Type:</h4>
@@ -703,23 +704,23 @@
                             </p>
                             <hr>
                             <div class="project-stack">
-                                <img src="icons/JS.png" alt="">
-                                <img src="icons/html.png" alt="">
-                                <img src="icons/CSS.png" alt="">
+                                <img src="icons/JS.png" alt="JavaScript" title="JavaScript">
+                                <img src="icons/html.png" alt="HTML" title="HTML">
+                                <img src="icons/CSS.png" alt="CSS" title="CSS">
                             </div>
                         </div>
                         <div class="project-buttons">
-                            <a target="_blank" href="https://diksonivyson.github.io/The-Odin-Project-Challenges/landingPage/">
-                                <button>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    <P>Open website</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://diksonivyson.github.io/The-Odin-Project-Challenges/landingPage/">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <span>Open website</span>
+                                </span>
                             </a>
-                            <a target="_blank" href="https://github.com/DiksonIvySon/The-Odin-Project-Challenges/tree/main/landingPage">
-                                <button>
-                                    <i class="fa-brands fa-github"></i>
-                                    <P>View Code</P>
-                                </button>
+                            <a target="_blank" rel="noopener" href="https://github.com/DiksonIvySon/The-Odin-Project-Challenges/tree/main/landingPage">
+                                <span class="btn">
+                                    <i aria-hidden="true" class="fa-brands fa-github"></i>
+                                    <span>View Code</span>
+                                </span>
                             </a>
                         </div>
                     </div>
@@ -847,9 +848,9 @@
         <section id="blogPost-Page" class="blogPost-Page pageSection">
             <h1 class="pageHeading">My Latest Blog Posts</h1>
             <div class="scroll-container">
-                <div id="blog-card" class="blog-card">
+                <div class="blog-card">
                     <div class="blogPost-image">
-                        <img src="images/BBD-emmersion-photo.png" alt="blog post image" style="width:100%">
+                        <img src="images/optimized/blog-bbd-immersion.webp" alt="Dikson and teammates with a BBD laptop" width="413" height="219" loading="lazy">
                     </div>
                     <div class="container">
                       <h2><b>BBD Immersion Day</b></h2>
@@ -866,7 +867,7 @@
                          </p>
                          <div class="blogPost-readMore">
                             <a href="https://www.linkedin.com/posts/dikson-manganye-a8b773213_i-had-a-wonderful-experience-visiting-the-activity-7234532395410984962-Gk3v?utm_source=share&utm_medium=member_desktop">
-                                <button>View Blog Post →</button></a>
+                                <span class="btn">View Blog Post →</span></a>
                          </div>
                          <P class="blogPost-publishDate">
                             Published on August 2024
@@ -874,9 +875,9 @@
                       </div>
                     </div>
                 </div>
-                <div id="blog-card" class="blog-card">
+                <div class="blog-card">
                     <div class="blogPost-image">
-                        <img src="images/UMUZI-maria-marina.png" alt="blog post image" style="width:100%">
+                        <img src="images/optimized/blog-umuzi.webp" alt="People talking around a shared lunch table" width="413" height="219" loading="lazy">
                     </div>
                     <div class="container">
                       <h2><b>Breaking into tech(Umuzi)</b></h2>
@@ -892,7 +893,7 @@
                             story and connecting with fellow tech enthusiasts!...
                          </p>
                          <div class="blogPost-readMore">
-                            <a href=""><button>View Blog Post →</button></a>
+                            <span class="btn btn-inactive" aria-disabled="true">View Blog Post →</span>
                          </div>
                          <P class="blogPost-publishDate">
                             Published on (coming soon)
@@ -900,9 +901,9 @@
                       </div>
                     </div>
                 </div>
-                <div id="blog-card" class="blog-card">
+                <div class="blog-card">
                     <div class="blogPost-image">
-                        <img src="images/escape-conference-photo.png" alt="blog post image" style="width:100%">
+                        <img src="images/optimized/blog-bbd-escape.webp" alt="Dikson and two others at the BBD Escape Conference" width="413" height="219" loading="lazy">
                     </div>
                     <div class="container">
                       <h2><b>BBD Escape Conference</b></h2>
@@ -920,8 +921,8 @@
                             collaboration, and learning...
                          </p>
                          <div class="blogPost-readMore">
-                            <a target="_blank" href="https://www.umuzi.org/articles/2024/9/26/embracing-the-future-of-tech-insights-from-the-bbd-escape-conference-by-dikson-manganye-amp-nomfundo-mlangeni">
-                                <button>View Blog Post →</button></a>
+                            <a target="_blank" rel="noopener" href="https://umuzi.org/thought-leadership/embracing-the-future-of-tech-insights-from-the-bbd-escape-conference-by-dikson-manganye-nomfundo-mlangeni">
+                                <span class="btn">View Blog Post →</span></a>
                          </div>
                          <P class="blogPost-publishDate">
                             Published on October 2024
@@ -935,7 +936,7 @@
 
     <footer>
         <div class="footer-image">
-            <img src="images/myLogo.png" alt="">
+            <img src="images/myLogo.png" alt="Dikson Manganye logo" width="500" height="500" loading="lazy">
         </div>
         <div class="footer-links">
             <div class="footer-info">
@@ -946,7 +947,7 @@
                     </p>
                     <div class="footer-contacts project-buttons">
                         <a href="contact.html">
-                            <button class="">Contact Me</button>
+                            <span class="btn">Contact Me</span>
                         </a>
                     </div>
                 </div>
@@ -957,36 +958,36 @@
                     <li><a href="#firstPage">Home</a></li>
                     <li><a href="#about-Page">About</a></li>
                     <li><a href="#projects-Page">Projects</a></li>
-                    <li><a href="#testimonials-Page">Testimonials</a></li>
+                    <li><a href="#projects-Page">Testimonials</a></li>
                     <li><a href="#blogPost-Page">Blog Posts</a></li>
                 </ul>
             </div>
             <div class="useful-links links-div">
                 <h1>Other Links</h1>
                 <ul>
-                    <li><a target="_blank" href="files/DIKSON CV 31August2023.pdf">View my CV</a></li>
+                    <li><a target="_blank" rel="noopener" href="files/Dikson_Manganye_CV.pdf">View my CV</a></li>
                     <li><a href="contact.html">contact Me</a></li> 
-                    <li><a target="_blank" href="https://github.com/DiksonIvySon">View my Github</a></li>
-                    <li><a href="personalInfo.html">My Personality and Hobbies</a></li>
+                    <li><a target="_blank" rel="noopener" href="https://github.com/DiksonIvySon">View my Github</a></li>
+                    <li><a href="#about-Page">My Personality and Hobbies</a></li>
                     <li><a href="ProjectsDashboard.html">View my other projects</a></li>
                 </ul>
             </div>
             <div class="icons">
                 <div>
-                    <a target="_blank" href="https://www.instagram.com/dikson_ivycodes?igsh=MWE1NThoOHhqZ3QzMg==">
-                        <img src="icons/instagram.png" alt="">
+                    <a target="_blank" rel="noopener" href="https://www.instagram.com/dikson_ivycodes?igsh=MWE1NThoOHhqZ3QzMg==">
+                        <img src="icons/instagram.png" alt="Instagram">
                     </a>
                 </div>
                 <div>
-                    <a target="_blank" href="https://www.linkedin.com/in/dikson-manganye-a8b773213/">
-                        <img src="icons/linkedin.png" alt="">
+                    <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/dikson-manganye-a8b773213/">
+                        <img src="icons/linkedin.png" alt="LinkedIn">
 
                     </a>
                 </div>
 
                 <div>
-                    <a target="_blank" href="https://discord.com/invite/rYADjeKz">
-                        <img src="icons/dIscord.png" alt="">
+                    <a target="_blank" rel="noopener" href="https://discord.com/invite/rYADjeKz">
+                        <img src="icons/dIscord.png" alt="Discord">
                     </a>
                 </div>
             </div>
@@ -1000,14 +1001,10 @@
     </footer>
 
     <div class="backToHome">
-        <div>
-            <div>
-                <a href="#firstPage">
-                    <img src="icons/arrow-up.gif" alt="" width="40px">
-                </a>
-            </div>
+        <a href="#firstPage">
+            <i aria-hidden="true" class="fa-solid fa-arrow-up"></i>
             <p>Home</p>
-        </div>
+        </a>
     </div>
 </body>
 </html>
