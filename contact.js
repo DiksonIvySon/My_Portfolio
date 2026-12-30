@@ -17,34 +17,65 @@ const submitBtn      = document.getElementById('submit-btn');
 const btnText        = document.getElementById('btn-text');
 const btnLoading     = document.getElementById('btn-loading');
 
-// ── Thank-you email to the sender (EmailJS) ───────────────────
-// Paste the three values from your EmailJS dashboard. These are public IDs, not
-// passwords. Never put the EmailJS private key here. While any value is empty, no reply is sent.
-const THANK_YOU = {
-    serviceId:  'service_yjh3pv5',
-    templateId: 'template_w6r20ss',
-    publicKey:  '1KvQ6J53dG0WQH9M7'
+// ── Branded emails (EmailJS) ──────────────────────────────────
+// These are public IDs, not passwords. Never put the EmailJS private key here.
+// The designs are in the email-templates folder.
+const EMAILJS = {
+    serviceId:        'service_yjh3pv5',
+    publicKey:        '1KvQ6J53dG0WQH9M7',
+    thankYouTemplate: 'template_w6r20ss',   // goes to the person who wrote
+    enquiryTemplate:  'template_dzvpzuj'    // comes to me; if it fails, Web3Forms delivers instead
 };
 
-async function sendThankYou(name, email) {
-    if (!THANK_YOU.serviceId || !THANK_YOU.templateId || !THANK_YOU.publicKey) return;
+async function sendEmailJS(templateId, params) {
+    const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(10000),
+        body: JSON.stringify({
+            service_id: EMAILJS.serviceId,
+            template_id: templateId,
+            user_id: EMAILJS.publicKey,
+            template_params: params
+        })
+    });
+    if (!response.ok) throw new Error(await response.text());
+}
 
-    // Your copy has already arrived by now, so a failed reply must never look like a failed message
+// Returns true once the branded enquiry is sent. On false, Web3Forms takes over.
+async function sendEnquiry(name, email, subject, message) {
+    if (!EMAILJS.enquiryTemplate || form.elements.botcheck.checked) return false;
     try {
-        const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                service_id: THANK_YOU.serviceId,
-                template_id: THANK_YOU.templateId,
-                user_id: THANK_YOU.publicKey,
-                template_params: { name, email }
+        await sendEmailJS(EMAILJS.enquiryTemplate, {
+            name, email, subject, message,
+            reply_subject: encodeURIComponent(`Re: ${subject}`),
+            time: new Date().toLocaleString('en-ZA', {
+                dateStyle: 'full', timeStyle: 'short', timeZone: 'Africa/Johannesburg'
             })
         });
-        if (!response.ok) throw new Error(await response.text());
+        return true;
+    } catch (err) {
+        console.warn('Branded enquiry was not sent, using Web3Forms:', err);
+        return false;
+    }
+}
+
+async function sendThankYou(name, email) {
+    // The enquiry has already arrived by now, so a failed reply must never look like a failed message
+    try {
+        await sendEmailJS(EMAILJS.thankYouTemplate, { name, email });
     } catch (err) {
         console.warn('Thank-you email was not sent:', err);
     }
+}
+
+async function sendWeb3Forms() {
+    const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: new FormData(form)
+    });
+    const result = await response.json();
+    if (!result.success) throw new Error(result.message || 'Submission failed');
 }
 
 // ── Helpers ───────────────────────────────────────────────────
@@ -108,25 +139,20 @@ form.addEventListener('submit', async (e) => {
 
     setLoading(true);
 
-    // Send via Web3Forms
+    const name  = nameInput.value.trim();
+    const email = emailInput.value.trim();
+
     try {
-        const data = new FormData(form);
-        const response = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            body: data
-        });
+        const branded = await sendEnquiry(name, email, subjectInput.value.trim(), messageInput.value.trim());
+        if (!branded) await sendWeb3Forms();
 
-        const result = await response.json();
+        form.style.display         = 'none';
+        successPopup.style.display = 'block';
 
-        if (result.success) {
-            form.style.display         = 'none';
-            successPopup.style.display = 'block';
-            sendThankYou(nameInput.value.trim(), emailInput.value.trim());
-        } else {
-            throw new Error(result.message || 'Submission failed');
-        }
+        // EmailJS accepts one email per second
+        setTimeout(() => sendThankYou(name, email), EMAILJS.enquiryTemplate ? 1500 : 0);
     } catch (err) {
-        console.error('Web3Forms error:', err);
+        console.error('Contact form error:', err);
         alert('Something went wrong. Please try again or email me directly at diksonmanganyi179@gmail.com');
     } finally {
         setLoading(false);
