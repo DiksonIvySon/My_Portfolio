@@ -17,6 +17,36 @@ const submitBtn      = document.getElementById('submit-btn');
 const btnText        = document.getElementById('btn-text');
 const btnLoading     = document.getElementById('btn-loading');
 
+// ── Thank-you email to the sender (EmailJS) ───────────────────
+// Paste the three values from your EmailJS dashboard. These are public IDs, not
+// passwords. Never put the EmailJS private key here. While any value is empty, no reply is sent.
+const THANK_YOU = {
+    serviceId:  'service_yjh3pv5',
+    templateId: 'template_w6r20ss',
+    publicKey:  '1KvQ6J53dG0WQH9M7'
+};
+
+async function sendThankYou(name, email) {
+    if (!THANK_YOU.serviceId || !THANK_YOU.templateId || !THANK_YOU.publicKey) return;
+
+    // Your copy has already arrived by now, so a failed reply must never look like a failed message
+    try {
+        const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                service_id: THANK_YOU.serviceId,
+                template_id: THANK_YOU.templateId,
+                user_id: THANK_YOU.publicKey,
+                template_params: { name, email }
+            })
+        });
+        if (!response.ok) throw new Error(await response.text());
+    } catch (err) {
+        console.warn('Thank-you email was not sent:', err);
+    }
+}
+
 // ── Helpers ───────────────────────────────────────────────────
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -91,6 +121,7 @@ form.addEventListener('submit', async (e) => {
         if (result.success) {
             form.style.display         = 'none';
             successPopup.style.display = 'block';
+            sendThankYou(nameInput.value.trim(), emailInput.value.trim());
         } else {
             throw new Error(result.message || 'Submission failed');
         }
