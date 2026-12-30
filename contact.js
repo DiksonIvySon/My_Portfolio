@@ -96,7 +96,7 @@ form.addEventListener('submit', async (e) => {
         }
     } catch (err) {
         console.error('Web3Forms error:', err);
-        alert('Something went wrong. Please try again or email me directly at diksonmanganye@gmail.com');
+        alert('Something went wrong. Please try again or email me directly at diksonmanganyi179@gmail.com');
     } finally {
         setLoading(false);
     }
